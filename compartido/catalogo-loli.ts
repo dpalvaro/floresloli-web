@@ -9,9 +9,11 @@
    · ejemplo: false → son productos reales de la tienda.
    · precioConfirmado: false → el precio es el de la hoja, pero no está
      dado por bueno: en la web pública todavía sale «Precio por WhatsApp».
-   · fotos: [] → los archivos de las fotos no han llegado (no se ven desde
-     aquí). Mientras tanto, la web dibuja una ilustración. Cuando lleguen,
-     se guardan en src/assets/fotos/loli-<n>.jpg y se pone fotos: ['loli-<n>'].
+   · fotos: las de la hoja (columna «Archivo original»), en
+     src/assets/fotos/loli-<n>.jpg, reducidas a 1600 px y sin metadatos
+     (sin la ubicación del móvil). Las cargó Claude en una sesión con
+     Álvaro el 01/12/2026. Los números de CON_FOTO son los que la tienen;
+     el resto sigue con su ilustración (ver SIN_FOTO).
 
    Criterio de la selección (lo explica el mensaje de entrega):
    · Navidad delante: es la temporada de diciembre.
@@ -67,6 +69,19 @@ function slug(texto: string): string {
     .replace(/^-|-$/g, '');
 }
 
+/** Productos con su foto real en src/assets/fotos/loli-<n>.jpg. */
+const CON_FOTO = new Set<number>([
+  1, 2, 3, 4, 5, 7, 8, 9, 10, 13, 16, 18, 23, 38, 52, 136, 156, 196, 201, 204, 205, 206, 208, 213, 214, 222, 225, 229, 231, 240, 241, 247, 250, 252, 253, 254, 257, 258, 259, 261, 268, 269, 274, 275, 302, 324, 369, 370, 372, 373, 374, 380, 382, 384, 385, 388, 398, 411, 412, 413, 434, 441, 448, 460, 462, 469, 470, 476, 491, 492, 501, 502, 504, 511, 519, 523,
+]);
+
+/**
+ * Sin foto a propósito (01/12/2026): no se publican tal cual.
+ * 437: la banda lleva una dedicatoria escrita. 457: la lápida deja leer nombres.
+ * 267: sale una novia. 347: sale una persona de la tienda (autorización pendiente, T16).
+ * Llevan su ilustración hasta que haya otra foto o autorización.
+ */
+export const SIN_FOTO: Record<number, string> = { 437: 'dedicatoria escrita en la banda', 457: 'nombres legibles en la lápida', 267: 'sale una persona (novia)', 347: 'sale una persona de la tienda' };
+
 function loli(d: Datos): Producto {
   const variantes: Variante[] | undefined = d.tamanos
     ? [
@@ -85,7 +100,8 @@ function loli(d: Datos): Producto {
     precio: d.aPresupuesto ? null : variantes ? undefined : d.precio,
     variantes,
     aPresupuesto: d.aPresupuesto,
-    fotos: [],
+    fotos: CON_FOTO.has(d.n) ? [`loli-${d.n}`] : [],
+    fotoAlt: CON_FOTO.has(d.n) ? d.resumen : undefined,
     ilustracion: { forma: d.forma, flor: d.flor, colores: d.colores },
     destacado: d.destacado,
     ejemplo: false,
