@@ -11,6 +11,7 @@ export interface TextoPrecio {
 }
 
 export function textoPrecio(p: Producto, entorno: Entorno, largo = false): TextoPrecio {
+  if (p.aPresupuesto) return { texto: 'A presupuesto', sinPrecio: true };
   if (p.aMedida) return { texto: 'Tú eliges el importe', sinPrecio: !preciosALaVista(p, entorno) };
   const { precio, desde } = precioDesde(p, entorno);
   if (precio === null) {
@@ -23,6 +24,9 @@ export function textoPrecio(p: Producto, entorno: Entorno, largo = false): Texto
 export function etiquetaDePrueba(p: Producto, entorno: Entorno): string | null {
   if (entorno !== 'pruebas') return null;
   if (p.ejemplo) return 'Producto de ejemplo';
+  if (p.aPresupuesto) return null;
+  /* Productos de la hoja de Loli: el precio es suyo, pero falta darlo por bueno. */
+  if (!p.precioConfirmado && p.catalogo) return 'Precio por confirmar';
   if (!p.precioConfirmado && (p.aMedida || p.precio != null || p.variantes?.length)) return 'Precio de ejemplo';
   return null;
 }

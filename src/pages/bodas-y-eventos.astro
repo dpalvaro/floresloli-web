@@ -6,7 +6,8 @@ import Migas from '../components/Migas.astro';
 import { NEGOCIO, enlaceTelefono, enlaceWhatsApp, SALUDO_WHATSAPP } from '../../compartido/negocio.ts';
 import { TIPOS_PRESUPUESTO } from '../../compartido/pedido.ts';
 import { foto } from '../lib/imagenes.ts';
-import { RUTA_EVENTOS } from '../lib/rutas.ts';
+import { RUTA_EVENTOS, categoriasConPagina } from '../lib/rutas.ts';
+import { rutaCategoria } from '../../compartido/catalogo.ts';
 import { jsonLdFloristeria, jsonLdMigas } from '../lib/seo.ts';
 
 const imagen = foto('centro-natural')!;
@@ -14,6 +15,7 @@ const migas = [
   { nombre: 'Inicio', ruta: '/' },
   { nombre: 'Bodas, comuniones y empresas', ruta: RUTA_EVENTOS },
 ];
+const trabajos = categoriasConPagina().find((c) => c.id === 'bodas');
 ---
 
 <Base
@@ -39,6 +41,7 @@ const migas = [
         <p>Centros y plantas para recepciones, escaparates y actos, regalos para clientes o para el equipo y encargos periódicos.</p>
         <h3>Cuándo pedirlo</h3>
         <p>Cuanto antes, mejor: en primavera y en verano hay muchas celebraciones. Si la fecha está cerca, llámanos y lo vemos.</p>
+        {trabajos && <p><a href={rutaCategoria(trabajos)}>Mira algunos ramos de novia y decoraciones que hemos hecho</a>.</p>}
         <div class="marco foto">
           <Picture
             src={imagen}
@@ -52,7 +55,7 @@ const migas = [
         </div>
       </div>
 
-      <div class="formulario-caja">
+      <div class="formulario-caja" id="presupuesto">
         <h2 id="t-form">Pide tu presupuesto</h2>
         <form data-presupuesto novalidate aria-labelledby="t-form">
           <div class="campo">
