@@ -57,8 +57,8 @@ export const PENDIENTES: Pendiente[] = [
   {
     id: 'fotos-catalogo',
     area: 'Catálogo y precios',
-    que: 'Foto para 4 productos de la selección cuya foto no se puede publicar tal cual (n.º 267, 347, 437 y 457: personas, una dedicatoria escrita y nombres en una lápida). Las otras 76 ya están.',
-    provisional: 'Esos 4 llevan su ilustración. No se inventan imágenes.',
+    que: 'Foto para 3 productos de la selección cuya foto no se puede publicar tal cual (n.º 347, 437 y 457: una persona, una dedicatoria escrita y nombres en una lápida). Las otras 77 ya están.',
+    provisional: 'Esos 3 llevan su ilustración. No se inventan imágenes.',
     donde: 'src/assets/fotos/loli-<n>.jpg y fotos: [\'loli-<n>\'] en compartido/catalogo-loli.ts',
     quien: 'Álvaro',
     tarea: 'T15',

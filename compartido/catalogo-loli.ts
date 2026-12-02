@@ -71,16 +71,18 @@ function slug(texto: string): string {
 
 /** Productos con su foto real en src/assets/fotos/loli-<n>.jpg. */
 const CON_FOTO = new Set<number>([
-  1, 2, 3, 4, 5, 7, 8, 9, 10, 13, 16, 18, 23, 38, 52, 136, 156, 196, 201, 204, 205, 206, 208, 213, 214, 222, 225, 229, 231, 240, 241, 247, 250, 252, 253, 254, 257, 258, 259, 261, 268, 269, 274, 275, 302, 324, 369, 370, 372, 373, 374, 380, 382, 384, 385, 388, 398, 411, 412, 413, 434, 441, 448, 460, 462, 469, 470, 476, 491, 492, 501, 502, 504, 511, 519, 523,
+  1, 2, 3, 4, 5, 7, 8, 9, 10, 13, 16, 18, 23, 38, 52, 136, 156, 196, 201, 204, 205, 206, 208, 213, 214, 222, 225, 229, 231, 240, 241, 247, 250, 252, 253, 254, 257, 258, 259, 261, 267, 268, 269, 274, 275, 302, 324, 369, 370, 372, 373, 374, 380, 382, 384, 385, 388, 398, 411, 412, 413, 434, 441, 448, 460, 462, 469, 470, 476, 491, 492, 501, 502, 504, 511, 519, 523,
 ]);
 
 /**
  * Sin foto a propósito (01/12/2026): no se publican tal cual.
  * 437: la banda lleva una dedicatoria escrita. 457: la lápida deja leer nombres.
- * 267: sale una novia. 347: sale una persona de la tienda (autorización pendiente, T16).
+ * 347: sale una persona de la tienda (autorización pendiente, T16).
+ * (267 tiene foto desde el 02/12/2026, por decisión de Álvaro: la novia sale sin
+ * cara y la foto se recorta por arriba.)
  * Llevan su ilustración hasta que haya otra foto o autorización.
  */
-export const SIN_FOTO: Record<number, string> = { 437: 'dedicatoria escrita en la banda', 457: 'nombres legibles en la lápida', 267: 'sale una persona (novia)', 347: 'sale una persona de la tienda' };
+export const SIN_FOTO: Record<number, string> = { 437: 'dedicatoria escrita en la banda', 457: 'nombres legibles en la lápida', 347: 'sale una persona de la tienda' };
 
 function loli(d: Datos): Producto {
   const variantes: Variante[] | undefined = d.tamanos

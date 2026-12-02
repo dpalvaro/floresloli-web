@@ -16,10 +16,23 @@ const migas = [
   { nombre: 'Bodas, comuniones y empresas', ruta: RUTA_EVENTOS },
 ];
 const trabajos = categoriasConPagina().find((c) => c.id === 'bodas');
-// Galería: los trabajos de bodas del catálogo que tienen foto real.
-const galeria = productosDeCategoria('bodas', ENTORNO)
-  .map((p) => ({ p, imagen: foto(p.fotos[0]) }))
-  .filter((g) => g.imagen);
+// Galería: trabajos de bodas del catálogo con foto real (sin el prendido ni el
+// tocado, a petición de Álvaro el 02/12/2026), más dos decoraciones de iglesia
+// de la hoja (n.º 331 y 344) que no son productos: enlazan a la de la iglesia.
+const FUERA_DE_GALERIA = ['loli-268', 'loli-274'];
+const deBodas = productosDeCategoria('bodas', ENTORNO);
+const iglesia = deBodas.find((p) => p.fotos[0] === 'loli-324');
+const extras = [
+  { n: 331, nombre: 'Entrada de la iglesia', alt: 'Dos columnas de flores blancas y verdes a los lados de la puerta de una iglesia mudéjar' },
+  { n: 344, nombre: 'Altar para una boda', alt: 'Altar de una iglesia decorado con centros de flores blancas y alfombra roja' },
+].map((x) => ({ nombre: x.nombre, ruta: iglesia ? rutaProducto(iglesia) : '#presupuesto', alt: x.alt, imagen: foto(`loli-${x.n}`) }));
+const galeria = [
+  extras[0],
+  ...deBodas
+    .filter((p) => !FUERA_DE_GALERIA.includes(p.fotos[0] ?? ''))
+    .map((p) => ({ nombre: p.nombre, ruta: rutaProducto(p), alt: p.fotoAlt ?? p.resumen, imagen: foto(p.fotos[0]) })),
+  extras[1],
+].filter((g) => g.imagen);
 ---
 
 <Base
@@ -40,22 +53,22 @@ const galeria = productosDeCategoria('bodas', ENTORNO)
         <div class="envoltura">
           <h2 id="t-galeria">Algunos trabajos nuestros</h2>
           <ul class="galeria">
-            {galeria.map(({ p, imagen }, i) => (
+            {galeria.map(({ nombre, ruta, alt, imagen }, i) => (
               <li>
-                <a href={rutaProducto(p)}>
+                <a href={ruta}>
                   <div class="marco">
                     <Picture
                       src={imagen!}
-                      alt={p.fotoAlt ?? p.resumen}
-                      widths={[320, 480, 640]}
-                      sizes="(min-width: 1040px) 320px, (min-width: 720px) 30vw, 46vw"
+                      alt={alt}
+                      widths={i === 0 && galeria.length % 2 ? [640, 960, 1280, 1600] : [320, 480, 640]}
+                      sizes={i === 0 && galeria.length % 2 ? '(min-width: 1240px) 1180px, 92vw' : '(min-width: 1040px) 380px, (min-width: 720px) 30vw, 46vw'}
                       formats={['webp']}
                       fallbackFormat="jpg"
                       quality={72}
                       loading={i < 2 ? 'eager' : 'lazy'}
                     />
                   </div>
-                  <span class="pie">{p.nombre}</span>
+                  <span class="pie">{nombre}</span>
                 </a>
               </li>
             ))}
@@ -167,6 +180,10 @@ const galeria = productosDeCategoria('bodas', ENTORNO)
   .galeria a:hover img { transform: scale(1.03); }
   .galeria img { transition: transform 0.4s ease; }
   @media (prefers-reduced-motion: reduce) { .galeria img { transition: none; } .galeria a:hover img { transform: none; } }
+  /* Si son impares, la primera va a lo ancho para que ninguna fila quede coja. */
+  .galeria li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .galeria li:first-child:nth-last-child(odd) .marco { aspect-ratio: 4 / 3; }
+  @media (min-width: 720px) { .galeria li:first-child:nth-last-child(odd) .marco { aspect-ratio: 21 / 9; } }
   @media (min-width: 720px) { .galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; } }
   .formulario-caja { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); padding: clamp(20px, 4vw, 32px); align-self: start; }
   .formulario-caja h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); margin-bottom: 0.8em; }
