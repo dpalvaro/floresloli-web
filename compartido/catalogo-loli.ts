@@ -87,9 +87,15 @@ const CON_FOTO = new Set<number>([
 
 /**
  * Productos con más de una foto o con una foto que no sale de la hoja.
- * 229: la letra C sobre tronco la mandó Loli por WhatsApp (03/12/2026) para la web; va delante.
+ * Letras (229, 522 y 529): la letra C sobre tronco que mandó Loli por WhatsApp (03/12/2026)
+ * es la foto principal de las tres, por decisión de Álvaro (04/12/2026); detrás, la de la hoja
+ * (en 522 y 529 es la que enseña el osito).
  */
-const FOTOS_EXTRA: Record<number, string[]> = { 229: ['loli-229-c', 'loli-229'] };
+const FOTOS_EXTRA: Record<number, string[]> = {
+  229: ['loli-229-c', 'loli-229'],
+  522: ['loli-229-c', 'loli-522'],
+  529: ['loli-229-c', 'loli-529'],
+};
 
 /**
  * Sin foto a propósito (01/12/2026): no se publican tal cual.
