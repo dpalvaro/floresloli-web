@@ -71,8 +71,9 @@ if (formulario) {
     };
 
     const variante = datos.get('variante');
-    if (formulario.querySelector('input[name="variante"]')) {
-      if (!variante) return fallo('Elige una opción.', formulario.querySelector<HTMLElement>('input[name="variante"]'));
+    const campoVariante = formulario.querySelector<HTMLElement>('[name="variante"]');
+    if (campoVariante) {
+      if (!variante) return fallo(campoVariante instanceof HTMLSelectElement ? 'Elige la letra.' : 'Elige una opción.', campoVariante);
       linea.variante = String(variante);
     }
 

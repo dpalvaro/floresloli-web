@@ -90,6 +90,8 @@ export interface Producto {
   detalles?: string[];
   precio?: number | null;
   variantes?: Variante[];
+  /** Las variantes son letras (A-Z con Ñ): se eligen en un desplegable, no con botones. */
+  eligeLetra?: boolean;
   /** Ramo a presupuesto: el cliente elige el importe. */
   aMedida?: boolean;
   /** Bodas y eventos: sin precio ni cesta; se pide presupuesto en /bodas-y-eventos/. */

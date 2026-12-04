@@ -100,7 +100,21 @@ const descripcionBuscadores = `${p.resumen} Hecho a mano en el Polígono de Tole
           ) : (
         <form class="compra" data-compra data-id={p.id} data-a-medida={p.aMedida ? 'si' : undefined} data-modelos={modelos.length || undefined} novalidate>
           {
-            variantes.length > 0 && (
+            variantes.length > 0 && p.eligeLetra && (
+              <div class="campo">
+                <label for="variante">Elige la letra</label>
+                <select id="variante" name="variante" required aria-describedby="error-compra">
+                  <option value="" selected disabled>Elige una letra</option>
+                  {variantes.map((v) => (
+                    <option value={v.id}>{v.nombre.replace(/^Letra /, '')}</option>
+                  ))}
+                </select>
+              </div>
+            )
+          }
+
+          {
+            variantes.length > 0 && !p.eligeLetra && (
               <fieldset class="campo">
                 <legend>Elige una opción</legend>
                 <div class="opciones">

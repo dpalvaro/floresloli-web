@@ -35,9 +35,9 @@ export const PENDIENTES: Pendiente[] = [
   {
     id: 'precios',
     area: 'Catálogo y precios',
-    que: 'Que Loli dé por buenos los precios de la selección (los de su hoja del catálogo) y el nombre de cada tamaño cuando hay dos importes.',
+    que: 'Que Loli diga el nombre de cada tamaño de los productos con dos importes (7, 222 y 231).',
     provisional:
-      'Los precios de la selección son los de la hoja «Catálogo de productos – Flores Loli», pero siguen sin confirmar (precioConfirmado: false): en la web pública sale «Te decimos el precio por WhatsApp». Donde la hoja tiene dos importes («50,00/60,00») se han puesto como Mediano y Grande.',
+      'Los precios de la selección son los de la hoja «Catálogo de productos – Flores Loli» y están confirmados (O-14, 04/12/2026), salvo 7, 222 y 231: tienen dos importes («50,00/60,00») puestos como Mediano y Grande y siguen sin confirmar (en la web pública, «Te decimos el precio por WhatsApp»).',
     donde: 'compartido/catalogo-loli.ts → precio / tamanos, y precioConfirmado: true',
     quien: 'Loli',
     tarea: 'T15',
