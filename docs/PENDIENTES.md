@@ -7,7 +7,7 @@ Abiertos: **30** (11 hay que cerrarlos antes de vender; 6, antes de publicar).
 ## Detectado automáticamente
 
 - Productos confirmados (se ven en la web pública): 89. De ejemplo (solo en las vistas de prueba): 4.
-- Productos confirmados con el precio sin confirmar (en la web pública salen sin precio y se encargan por WhatsApp): 11 de 89 → ramo-sueno-en-rosa, maceta-preservada-rosa, cesto-preservado, ramo-variado-de-temporada, ramo-a-tu-medida, crisantemo-en-maceta, jardinera-de-temporada, centro-de-flor-natural, centro-de-flor-artificial, corona-funeraria, centro-para-lapida.
+- Productos confirmados con el precio sin confirmar (en la web pública salen sin precio y se encargan por WhatsApp): 10 de 89 → maceta-preservada-rosa, cesto-preservado, ramo-variado-de-temporada, ramo-a-tu-medida, crisantemo-en-maceta, jardinera-de-temporada, centro-de-flor-natural, centro-de-flor-artificial, corona-funeraria, centro-para-lapida.
 - Productos sin foto real (llevan ilustración): 7 → centro-para-lapida-rosa, corona-con-banda, arco-floral-para-ceremonia, jarron-de-cristal, caja-de-bombones, peluche, globo.
 - Logo: falta (la cabecera escribe el nombre).
 - Redes sociales enlazadas: ninguna.
@@ -18,7 +18,7 @@ Abiertos: **30** (11 hay que cerrarlos antes de vender; 6, antes de publicar).
 
 | Qué falta | Qué hay puesto mientras tanto | Dónde se cambia | Quién | Tarea | Cuándo |
 |---|---|---|---|---|---|
-| Que Loli diga el nombre de cada tamaño de los productos con dos importes (7, 222 y 231). | Los precios de la selección son los de la hoja «Catálogo de productos – Flores Loli» y están confirmados (O-14, 04/12/2026), salvo 7, 222 y 231: tienen dos importes («50,00/60,00») puestos como Mediano y Grande y siguen sin confirmar (en la web pública, «Te decimos el precio por WhatsApp»). | compartido/catalogo-loli.ts → precio / tamanos, y precioConfirmado: true | Loli | T15 | Antes de vender |
+| Que Loli diga el nombre de cada tamaño de los productos con dos importes (222 y 231). | Los precios de la selección son los de la hoja «Catálogo de productos – Flores Loli» y están confirmados (O-14, 04/12/2026), salvo 222 y 231: tienen dos importes («50,00/60,00») puestos como Mediano y Grande y siguen sin confirmar (en la web pública, «Te decimos el precio por WhatsApp»). | compartido/catalogo-loli.ts → precio / tamanos, y precioConfirmado: true | Loli | T15 | Antes de vender |
 | Que Álvaro y luego Loli revisen la selección del catálogo (T64): qué sobra, qué falta y en qué orden. | Selección de 80 productos de la hoja del catálogo, con Navidad delante. Bodas y eventos va a presupuesto (D-41). Quedan además los 8 productos con foto de la landing y los complementos de ejemplo. | compartido/catalogo-loli.ts | Álvaro | T64 | Antes de publicar |
 | Foto para 3 productos de la selección cuya foto no se puede publicar tal cual (n.º 347, 437 y 457: una persona, una dedicatoria escrita y nombres en una lápida). Las otras 77 ya están. | Esos 3 llevan su ilustración. No se inventan imágenes. | src/assets/fotos/loli-<n>.jpg y fotos: ['loli-<n>'] en compartido/catalogo-loli.ts | Álvaro | T15 | Antes de publicar |
 | Importes habituales del ramo a presupuesto, y el mínimo y el máximo que se aceptan. | Botones de 25, 35, 50 y 75 €; mínimo 20 € y máximo 300 €. | compartido/tienda.ts → ramoAMedida, y precioConfirmado: true en «ramo-a-tu-medida» | Loli |  | Antes de vender |

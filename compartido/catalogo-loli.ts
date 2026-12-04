@@ -9,7 +9,7 @@
    · ejemplo: false → son productos reales de la tienda.
    · Precios: los de la hoja, que Loli dio por terminada (O-13). Desde el
      04/12/2026 (O-14) están confirmados (precioConfirmado: true), salvo los
-     que llevan porConfirmar: 7, 222 y 231, con dos importes sin nombre de
+     que llevan porConfirmar: 222 y 231, con dos importes sin nombre de
      tamaño; esos siguen saliendo «Precio por WhatsApp» en la web pública.
    · letra: true → el cliente elige la letra (A-Z con Ñ) en un desplegable
      (O-15). Cada letra es una variante con el mismo precio, así que la
@@ -30,6 +30,8 @@
      fresias y girasoles, ni lo del Día de la Madre o el Día del Libro.
    · Precios con dos importes («50,00/60,00») como dos tamaños, Mediano y
      Grande (la hoja no dice el nombre de cada tamaño: a confirmar por Loli).
+   · Ramo Sueño en Rosa (7): Pequeño 45, Mediano 55 y Grande 65 €, por
+     decisión de Álvaro (04/12/2026), ya confirmados.
    · Textos de Loli, con las erratas corregidas y sin repetir el nombre.
    ===================================================================== */
 
@@ -55,8 +57,8 @@ interface Datos {
   descripcion: string[];
   detalles?: string[];
   precio?: number;
-  /** Dos importes de la hoja → Mediano y Grande. */
-  tamanos?: [number, number];
+  /** Dos importes de la hoja → Mediano y Grande; tres → Pequeño, Mediano y Grande. */
+  tamanos?: [number, number] | [number, number, number];
   aPresupuesto?: boolean;
   /** Precio aún sin dar por bueno: en la web pública sale «Precio por WhatsApp». */
   porConfirmar?: boolean;
@@ -105,6 +107,12 @@ export const LETRAS = [...'ABCDEFGHIJKLMN', 'Ñ', ...'OPQRSTUVWXYZ'];
 function loli(d: Datos): Producto {
   const variantes: Variante[] | undefined = d.letra
     ? LETRAS.map((l) => ({ id: `letra-${l === 'Ñ' ? 'enie' : l.toLowerCase()}`, nombre: `Letra ${l}`, precio: d.precio ?? null }))
+    : d.tamanos?.length === 3
+    ? [
+        { id: 'pequeno', nombre: 'Pequeño', precio: d.tamanos[0] },
+        { id: 'mediano', nombre: 'Mediano', precio: d.tamanos[1] },
+        { id: 'grande', nombre: 'Grande', precio: d.tamanos[2] },
+      ]
     : d.tamanos
     ? [
         { id: 'mediano', nombre: 'Mediano', precio: d.tamanos[0] },
@@ -172,7 +180,7 @@ const RAMOS: Datos[] = [
   { n: 23, nombre: 'Ramo Sonrisa', categoria: 'ramos', ocasiones: ['cumpleanos', 'animo'], resumen: 'Gerbera melocotón, alelí amarillo, lisianthus blanco y ramas fucsias.', descripcion: ['Ramo con gerbera melocotón, alelí amarillo, lisianthus blanco y ramas fucsias. Fresco y lleno de color.'], precio: 45, forma: 'ramo', flor: 'margarita', colores: [C.melocoton, C.amarillo, C.rosa] },
   { n: 5, nombre: 'Ramo Dulce Encanto', categoria: 'ramos', ocasiones: ['cumpleanos', 'nacimiento'], resumen: 'Ramo en tonos pastel con un osito de peluche.', descripcion: ['Ramo en tonos pastel con alhelíes, alstroemerias, gerberas, margaritas, lisianthus, paniculata y eucalipto, con un osito.'], precio: 45, forma: 'ramo', flor: 'mixta', colores: [C.rosaClaro, C.crema, C.lila] },
   { n: 9, nombre: 'Ramo Romance Rosa', categoria: 'ramos', ocasiones: ['amor', 'cumpleanos'], resumen: 'Rosas, lisianthus, margaritas y paniculata en rosa pastel.', descripcion: ['Ramo en tonos rosa pastel con rosas, lisianthus, margaritas, paniculata y eucalipto, envuelto en papel rosa. Delicado y romántico.'], precio: 45, forma: 'ramo', flor: 'rosa', colores: [C.rosaClaro, C.blanco] },
-  { n: 7, nombre: 'Ramo Sueño en Rosa', categoria: 'ramos', ocasiones: ['cumpleanos', 'gracias', 'amor'], resumen: 'Hortensias, margaritas, lisianthus y paniculata. En dos tamaños.', descripcion: ['Un ramo lleno de encanto y delicadeza, con hortensias, margaritas, lisianthus, paniculata y eucalipto. Un regalo especial para transmitir cariño y alegría.', 'El tono de la hortensia puede variar según la temporada, manteniendo siempre el estilo del ramo. Si deseas un color concreto, consúltanos y haz el pedido con antelación.'], tamanos: [45, 55], porConfirmar: true, forma: 'ramo', flor: 'mixta', colores: [C.rosa, C.rosaClaro, C.blanco] },
+  { n: 7, nombre: 'Ramo Sueño en Rosa', categoria: 'ramos', ocasiones: ['cumpleanos', 'gracias', 'amor'], resumen: 'Hortensias, margaritas, lisianthus y paniculata. En tres tamaños.', descripcion: ['Un ramo lleno de encanto y delicadeza, con hortensias, margaritas, lisianthus, paniculata y eucalipto. Un regalo especial para transmitir cariño y alegría.', 'El tono de la hortensia puede variar según la temporada, manteniendo siempre el estilo del ramo. Si deseas un color concreto, consúltanos y haz el pedido con antelación.'], tamanos: [45, 55, 65], forma: 'ramo', flor: 'mixta', colores: [C.rosa, C.rosaClaro, C.blanco] },
   { n: 3, nombre: 'Ramo Lavanda Grande', categoria: 'ramos', ocasiones: ['cumpleanos', 'gracias'], resumen: 'Grande y abundante, en lilas, rosas y morados.', descripcion: ['Ramo grande y abundante en tonos lilas, rosas y morados, con crisantemos, margaritas, claveles y spider. Un regalo con mucho volumen para una ocasión especial.'], precio: 55, forma: 'ramo', flor: 'mixta', colores: [C.lila, C.morado, C.rosaClaro] },
   { n: 10, nombre: 'Ramo Orquídea Fucsia', categoria: 'ramos', ocasiones: ['cumpleanos', 'amor'], resumen: 'Orquídeas fucsia, rosas rosas, alhelíes y eucalipto, en papel kraft.', descripcion: ['Ramo con orquídeas fucsia, rosas rosas, alhelíes y eucalipto, envuelto en papel kraft estampado. Intenso y muy vistoso.'], precio: 50, forma: 'ramo', flor: 'orquidea', colores: [C.rosa, C.rosaClaro] },
   { n: 8, nombre: 'Ramo Bosque Rojo', categoria: 'ramos', ocasiones: ['cumpleanos', 'gracias', 'navidad'], resumen: 'Col ornamental, ilex rojo, ruscus dorado y eucalipto. Rojos y verdes.', descripcion: ['Ramo de inspiración otoñal con brassica (col ornamental), ilex rojo, ruscus dorado y eucalipto. Una composición elegante y diferente en rojos y verdes.'], precio: 45, forma: 'ramo', flor: 'hojas', colores: [C.rojo, C.verde, C.dorado] },
