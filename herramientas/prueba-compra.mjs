@@ -62,6 +62,7 @@ const base = {
   lineas: [
     { id: 'ramo-variado-de-temporada', variante: 'grande', cantidad: 1, nota: 'Tonos rosas' },
     { id: 'ramo-a-tu-medida', cantidad: 1, importe: 35 },
+    { id: 'letra-de-flores-preservadas', variante: 'letra-enie-osito', cantidad: 1 },
   ],
   entrega: { metodo: 'domicilio', fecha: dia.fecha, nota: 'Portal B' },
   destinatario: { nombre: 'Persona de Prueba', telefono: '' },
@@ -87,7 +88,7 @@ comprobar(r.estado === 201 && r.datos.url.includes('/pedido/pago-de-prueba/'), '
 const { ref, token } = r.datos;
 
 r = await pedir(`/api/pedidos/${ref}?t=${token}`);
-comprobar(r.datos.estado === 'pendiente_pago' && r.datos.total === 4500 + 3500 + 500, `El servidor calcula el total (reparto en el Polígono, 5 €): ${r.datos.total / 100} €`);
+comprobar(r.datos.estado === 'pendiente_pago' && r.datos.total === 4500 + 3500 + 7000 + 500, `El servidor calcula el total (reparto en el Polígono, 5 €): ${r.datos.total / 100} €`);
 comprobar((await pedir(`/api/pedidos/${ref}?t=otro`)).estado === 404, 'Sin el código del pedido no se puede consultar');
 
 r = await pedir('/api/pruebas/pago', { metodo: 'POST', cuerpo: { ref, token, resultado: 'pagado' } });
@@ -100,6 +101,7 @@ comprobar((await pedir('/api/panel/sesion', { metodo: 'POST', cuerpo: { clave } 
 
 r = await pedir('/api/panel/pedidos?vista=marcha');
 comprobar(r.datos.pedidos.some((p) => p.ref === ref), 'El pedido aparece en el panel');
+comprobar(JSON.stringify(r.datos.pedidos.find((p) => p.ref === ref) ?? {}).includes('Letra Ñ con osito'), 'La letra elegida (Ñ, con osito) sale en el pedido del panel');
 r = await pedir(`/api/panel/pedidos/${ref}`, { metodo: 'PATCH', cuerpo: { estado: 'en_preparacion', notaInterna: 'Nota de prueba' } });
 comprobar(r.datos.pedido.estado === 'en_preparacion' && r.datos.pedido.eventos.length >= 3, 'Cambio de estado y nota, con historial');
 comprobar((await pedir(`/api/panel/pedidos/${ref}`, { metodo: 'PATCH', cuerpo: { pagado: false } })).estado === 422, 'El cobro de un pedido pagado en la web no se toca a mano');
@@ -131,6 +133,7 @@ comprobar((await pedir('/api/panel/presupuestos')).datos.presupuestos.some((p) =
 
 r = await pedir(`/api/panel/exportar?desde=${dia.fecha}&hasta=${dia.fecha}`);
 comprobar(r.texto.includes(ref) && r.texto.includes('Base 10 %') && !r.texto.includes('Calle de la Prueba'), 'La exportación lleva el pedido y el IVA, y no lleva direcciones');
+comprobar(r.texto.includes('Letra Ñ con osito'), 'La letra elegida (Ñ, con osito) sale en la exportación');
 
 await pedir(`/api/panel/pedidos/${manual}`, { metodo: 'PATCH', cuerpo: { estado: 'cancelado' } });
 await pedir('/api/panel/sesion', { metodo: 'DELETE' });

@@ -25,8 +25,8 @@ if (formulario) {
     cantidad.value = String(limitar((Number(cantidad.value) || 1) + 1, 1, maxUnidades));
   });
 
-  // Al cambiar de tamaño, el precio grande cambia con él.
-  for (const radio of formulario.querySelectorAll<HTMLInputElement>('input[name="variante"]')) {
+  // Al cambiar de tamaño (o con o sin osito), el precio grande cambia con él.
+  for (const radio of formulario.querySelectorAll<HTMLInputElement>('input[name="variante"], input[name="osito"]')) {
     const pintar = () => {
       if (radio.checked && radio.dataset.precio && precioVista) precioVista.textContent = radio.dataset.precio;
     };
@@ -70,9 +70,17 @@ if (formulario) {
       cantidad: limitar(Math.round(Number(cantidad.value)) || 1, 1, maxUnidades),
     };
 
+    // Letras de flores: la variante es la letra más, si lo pide, «-osito».
+    const campoLetra = formulario.querySelector<HTMLSelectElement>('[data-letra]');
+    if (campoLetra) {
+      if (!campoLetra.value) return fallo('Elige la letra.', campoLetra);
+      linea.variante = campoLetra.value + String(datos.get('osito') ?? '');
+    }
+
     const variante = datos.get('variante');
-    if (formulario.querySelector('input[name="variante"]')) {
-      if (!variante) return fallo('Elige una opción.', formulario.querySelector<HTMLElement>('input[name="variante"]'));
+    const campoVariante = formulario.querySelector<HTMLElement>('input[name="variante"]');
+    if (campoVariante) {
+      if (!variante) return fallo('Elige una opción.', campoVariante);
       linea.variante = String(variante);
     }
 

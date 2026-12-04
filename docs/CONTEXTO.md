@@ -2,7 +2,7 @@
 
 Documento para quien retome este proyecto, sea una persona, otro chat o un agente. Léelo entero antes de tocar nada: explica qué hay hecho, cómo funciona, dónde se cambia cada cosa y qué falta.
 
-Última actualización: domingo 22 de noviembre de 2026 (producción en servidor propio).
+Última actualización: martes 1 de diciembre de 2026 (selección del catálogo de Loli, T64).
 
 ---
 
@@ -44,7 +44,8 @@ Los productos de ejemplo son los habituales de una floristería (ramos, rosas, p
 compartido/          Datos y reglas que usan la web Y la API. Aquí se cambia casi todo.
   negocio.ts           Nombre, dirección, teléfonos, horario, titular legal, dirección de la web, logo.
   tienda.ts            Reparto y zonas, hora límite, cupo, festivos, IVA, ramo a medida, plazos de privacidad.
-  catalogo.ts          Categorías, ocasiones y los 36 productos (con ejemplo / precioConfirmado).
+  catalogo.ts          Categorías, ocasiones, los productos con foto de la landing y los complementos.
+  catalogo-loli.ts     Selección del catálogo de Loli (T64, 80 productos de su hoja; criterio arriba del archivo).
   pedido.ts            Cálculo de importes y validación de un pedido. Estados.
   fechas.ts            Qué días se puede encargar y por qué no. Todo en hora de Madrid.
   pendientes.ts        Lista única de lo que falta por confirmar o recibir.
@@ -79,7 +80,7 @@ docs/                  Este documento, PUESTA-EN-MARCHA.md y PENDIENTES.md.
 | `/` | `pages/index.astro` | Portada |
 | `/tienda/` | `pages/tienda/index.astro` | Todo el catálogo, por categorías |
 | `/tienda/<producto>/` | `pages/tienda/[id].astro` | Ficha de producto: opciones, importe o modelo, y añadir a la cesta |
-| `/ramos-de-flores/`, `/rosas/`, `/plantas/`, `/centros-de-flores/`, `/coronas-y-condolencias/` | `pages/[categoria].astro` | Categorías (solo las que tienen algún producto a la vista) |
+| `/flores-de-navidad/`, `/ramos-de-flores/`, `/plantas/`, `/centros-de-flores/`, `/coronas-y-condolencias/`, `/flores-secas-y-preservadas/`, `/regalos-con-flores/`, `/ramos-de-novia-y-eventos/` | `pages/[categoria].astro` | Categorías (solo las que tienen algún producto a la vista). Las de bodas y eventos van «a presupuesto» (`aPresupuesto`): sin cesta, con botón a `/bodas-y-eventos/` |
 | `/ocasiones/<ocasión>/` | `pages/ocasiones/[ocasion].astro` | Cumpleaños, amor, nacimiento, gracias, ánimo y Navidad |
 | `/flores-hospital-universitario-toledo/` | mismo nombre | **Página clave de SEO local**: flores al HUT, que está en el mismo barrio |
 | `/reparto-a-domicilio-toledo/` | mismo nombre | Zonas, precios y preguntas del reparto |

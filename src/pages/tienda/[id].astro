@@ -12,7 +12,7 @@ import { TIENDA } from '../../../compartido/tienda.ts';
 import { ENTORNO } from '../../lib/entorno.ts';
 import { foto } from '../../lib/imagenes.ts';
 import { etiquetaDePrueba, textoPrecio } from '../../lib/precios.ts';
-import { RUTA_HOSPITAL, RUTA_PEDIDO, RUTA_REPARTO, RUTA_TIENDA } from '../../lib/rutas.ts';
+import { RUTA_EVENTOS, RUTA_HOSPITAL, RUTA_PEDIDO, RUTA_REPARTO, RUTA_TIENDA } from '../../lib/rutas.ts';
 import { jsonLdMigas, jsonLdProducto } from '../../lib/seo.ts';
 
 export function getStaticPaths() {
@@ -36,6 +36,9 @@ const verPrecios = preciosALaVista(p, ENTORNO);
 const precio = textoPrecio(p, ENTORNO, true);
 const prueba = etiquetaDePrueba(p, ENTORNO);
 const variantes = p.variantes ?? [];
+// Letras de flores: el desplegable lleva solo las letras; el osito se elige aparte.
+const letras = variantes.filter((v) => !v.id.endsWith('-osito'));
+const ositoEjemplo = variantes.find((v) => v.id.endsWith('-osito'));
 const modelos = (p.modelos ?? []).map((nombre) => foto(nombre)).filter((m) => m !== undefined);
 const sobrio = !!categoria.sobrio;
 
@@ -89,9 +92,52 @@ const descripcionBuscadores = `${p.resumen} Hecho a mano en el Polígono de Tole
         {prueba && <p class="aviso ambar aviso-prueba">{prueba}: sin confirmar con la tienda. En la web pública no se enseña.</p>}
         {p.temporada && <p class="temporada"><span class="etiqueta lima">De temporada</span> {p.temporada.texto}.</p>}
 
+        {
+          p.aPresupuesto ? (
+            <div class="presupuesto">
+              <p>Lo preparamos a medida para tu boda o tu evento. Cuéntanos la fecha, el sitio y la idea y te mandamos el presupuesto sin compromiso.</p>
+              <div class="botones">
+                <a class="boton grande" href={`${RUTA_EVENTOS}#presupuesto`}>Pedir presupuesto</a>
+              </div>
+            </div>
+          ) : (
         <form class="compra" data-compra data-id={p.id} data-a-medida={p.aMedida ? 'si' : undefined} data-modelos={modelos.length || undefined} novalidate>
           {
-            variantes.length > 0 && (
+            variantes.length > 0 && p.eligeLetra && (
+              <div class="campo">
+                <label for="letra">Elige la letra</label>
+                <select id="letra" name="letra" required aria-describedby="error-compra" data-letra>
+                  <option value="" selected disabled>Elige una letra</option>
+                  {letras.map((v) => (
+                    <option value={v.id}>{v.nombre.replace(/^Letra /, '')}</option>
+                  ))}
+                </select>
+              </div>
+            )
+          }
+
+          {
+            p.eligeLetra && ositoEjemplo && (
+              <fieldset class="campo">
+                <legend>¿Con osito?</legend>
+                <div class="opciones">
+                  {[
+                    { valor: '', nombre: 'Sin osito', precio: letras[0]?.precio },
+                    { valor: '-osito', nombre: 'Con osito de peluche', precio: ositoEjemplo.precio },
+                  ].map((o, i) => (
+                    <label class="opcion">
+                      <input type="radio" name="osito" value={o.valor} checked={i === 0} data-precio={verPrecios && o.precio != null ? euros(o.precio) : undefined} />
+                      <span class="nombre">{o.nombre}</span>
+                      {verPrecios && o.precio != null && <span class="precio-opcion">{euros(o.precio)}</span>}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )
+          }
+
+          {
+            variantes.length > 0 && !p.eligeLetra && (
               <fieldset class="campo">
                 <legend>Elige una opción</legend>
                 <div class="opciones">
@@ -185,9 +231,11 @@ const descripcionBuscadores = `${p.resumen} Hecho a mano en el Polígono de Tole
             </div>
           </div>
         </form>
+          )
+        }
 
         {
-          precio.sinPrecio && (
+          precio.sinPrecio && !p.aPresupuesto && (
             <p class="sin-precio-nota">
               Añádelo a la cesta y envíanos el encargo por WhatsApp: te confirmamos el precio antes de prepararlo.
             </p>
@@ -200,6 +248,7 @@ const descripcionBuscadores = `${p.resumen} Hecho a mano en el Polígono de Tole
           </a>
         </p>
 
+        {!p.aPresupuesto && (
         <ul class="entrega">
           <li><Icono nombre="tienda" tamano={22} /> <span>Recógelo gratis en la tienda.</span></li>
           <li>
@@ -224,6 +273,7 @@ const descripcionBuscadores = `${p.resumen} Hecho a mano en el Polígono de Tole
             )
           }
         </ul>
+        )}
       </div>
     </div>
 
@@ -231,7 +281,7 @@ const descripcionBuscadores = `${p.resumen} Hecho a mano en el Polígono de Tole
       <h2>Cómo es</h2>
       {p.descripcion.map((parrafo) => <p>{parrafo}</p>)}
       {p.detalles && <ul>{p.detalles.map((d) => <li>{d}</li>)}</ul>}
-      {p.hospital === false && !sobrio && <p>Este producto no se entrega en el hospital.</p>}
+      {p.hospital === false && !sobrio && !p.aPresupuesto && <p>Este producto no se entrega en el hospital.</p>}
     </div>
   </div>
 
@@ -275,6 +325,8 @@ const descripcionBuscadores = `${p.resumen} Hecho a mano en el Polígono de Tole
   .temporada { margin-top: 14px; font-size: 0.95rem; }
 
   .compra { margin-top: 26px; }
+  .presupuesto { margin-top: 22px; }
+  .presupuesto .botones { margin-top: 12px; }
   .compra legend { margin-bottom: 8px; }
   .precio-opcion { font-weight: 600; white-space: nowrap; }
   .rotulo-menor { font-weight: 400; color: var(--gris); font-size: 0.92rem; }

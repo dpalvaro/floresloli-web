@@ -28,14 +28,14 @@ const horaLimite = TIENDA.horaLimiteMismoDia.replace(/^0/, '');
 
 // Lo que mejor va para una habitación: poco perfume, sin jarrón o que dure.
 const RECOMENDADOS = [
-  'ramo-de-margaritas-y-gerberas',
-  'centro-de-flor-natural',
-  'orquidea',
-  'ramo-para-recien-nacido',
+  'ramo-encanto-rosa',
+  'orquidea-blanca-de-dos-varas',
+  'ramo-de-nacimiento-de-nina-con-muneca',
   'ramo-a-tu-medida',
-  'kalanchoe',
+  'caja-de-plantas-flowers',
   'ramo-variado-de-temporada',
-  'cesta-de-flores',
+  'centro-de-flor-natural',
+  'ramo-sonrisa',
 ];
 const visibles = productosDeTienda(ENTORNO).filter((p) => p.hospital !== false);
 const recomendados = RECOMENDADOS.map((id) => visibles.find((p) => p.id === id))
