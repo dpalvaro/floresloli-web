@@ -36,6 +36,9 @@ const verPrecios = preciosALaVista(p, ENTORNO);
 const precio = textoPrecio(p, ENTORNO, true);
 const prueba = etiquetaDePrueba(p, ENTORNO);
 const variantes = p.variantes ?? [];
+// Letras de flores: el desplegable lleva solo las letras; el osito se elige aparte.
+const letras = variantes.filter((v) => !v.id.endsWith('-osito'));
+const ositoEjemplo = variantes.find((v) => v.id.endsWith('-osito'));
 const modelos = (p.modelos ?? []).map((nombre) => foto(nombre)).filter((m) => m !== undefined);
 const sobrio = !!categoria.sobrio;
 
@@ -102,14 +105,34 @@ const descripcionBuscadores = `${p.resumen} Hecho a mano en el Polígono de Tole
           {
             variantes.length > 0 && p.eligeLetra && (
               <div class="campo">
-                <label for="variante">Elige la letra</label>
-                <select id="variante" name="variante" required aria-describedby="error-compra">
+                <label for="letra">Elige la letra</label>
+                <select id="letra" name="letra" required aria-describedby="error-compra" data-letra>
                   <option value="" selected disabled>Elige una letra</option>
-                  {variantes.map((v) => (
+                  {letras.map((v) => (
                     <option value={v.id}>{v.nombre.replace(/^Letra /, '')}</option>
                   ))}
                 </select>
               </div>
+            )
+          }
+
+          {
+            p.eligeLetra && ositoEjemplo && (
+              <fieldset class="campo">
+                <legend>¿Con osito?</legend>
+                <div class="opciones">
+                  {[
+                    { valor: '', nombre: 'Sin osito', precio: letras[0]?.precio },
+                    { valor: '-osito', nombre: 'Con osito de peluche', precio: ositoEjemplo.precio },
+                  ].map((o, i) => (
+                    <label class="opcion">
+                      <input type="radio" name="osito" value={o.valor} checked={i === 0} data-precio={verPrecios && o.precio != null ? euros(o.precio) : undefined} />
+                      <span class="nombre">{o.nombre}</span>
+                      {verPrecios && o.precio != null && <span class="precio-opcion">{euros(o.precio)}</span>}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
             )
           }
 

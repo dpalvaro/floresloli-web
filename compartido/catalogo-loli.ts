@@ -12,7 +12,8 @@
      que llevan porConfirmar: 222 y 231, con dos importes sin nombre de
      tamaño; esos siguen saliendo «Precio por WhatsApp» en la web pública.
    · letra: true → el cliente elige la letra (A-Z con Ñ) en un desplegable
-     (O-15). Cada letra es una variante con el mismo precio, así que la
+     (O-15) y, con conOsito, si la quiere con osito. Las letras con osito de la
+     hoja (522 y 529, 70 €) van dentro del 229 (decisión de Álvaro, 04/12). Cada letra es una variante con el mismo precio, así que la
      letra sale en la cesta, el pedido, el panel y el CSV como el tamaño.
    · fotos: las de la hoja (columna «Archivo original»), en
      src/assets/fotos/loli-<n>.jpg, reducidas a 1600 px y sin metadatos
@@ -64,6 +65,8 @@ interface Datos {
   porConfirmar?: boolean;
   /** Se elige la letra (A-Z con Ñ) en un desplegable; mismo precio para todas. */
   letra?: boolean;
+  /** Con letra: precio con osito de peluche (el cliente elige con o sin osito). */
+  conOsito?: number;
   forma: FormaIlustracion;
   flor: FlorIlustracion;
   colores: string[];
@@ -82,19 +85,17 @@ function slug(texto: string): string {
 
 /** Productos con su foto real en src/assets/fotos/loli-<n>.jpg. */
 const CON_FOTO = new Set<number>([
-  1, 2, 3, 4, 5, 7, 8, 9, 10, 13, 16, 18, 23, 38, 52, 136, 156, 196, 201, 204, 205, 206, 208, 213, 214, 222, 225, 229, 231, 240, 241, 247, 250, 252, 253, 254, 257, 258, 259, 261, 267, 268, 269, 274, 275, 302, 324, 369, 370, 372, 373, 374, 380, 382, 384, 385, 388, 398, 411, 412, 413, 434, 441, 448, 460, 462, 469, 470, 476, 491, 492, 501, 502, 504, 511, 522, 523, 529,
+  1, 2, 3, 4, 5, 7, 8, 9, 10, 13, 16, 18, 23, 38, 52, 136, 156, 196, 201, 204, 205, 206, 208, 213, 214, 222, 225, 229, 231, 240, 241, 247, 250, 252, 253, 254, 257, 258, 259, 261, 267, 268, 269, 274, 275, 302, 324, 369, 370, 372, 373, 374, 380, 382, 384, 385, 388, 398, 411, 412, 413, 434, 441, 448, 460, 462, 469, 470, 476, 491, 492, 501, 502, 504, 511, 523,
 ]);
 
 /**
  * Productos con más de una foto o con una foto que no sale de la hoja.
- * Letras (229, 522 y 529): la letra C sobre tronco que mandó Loli por WhatsApp (03/12/2026)
- * es la foto principal de las tres, por decisión de Álvaro (04/12/2026); detrás, la de la hoja
- * (en 522 y 529 es la que enseña el osito).
+ * Letras: un solo producto (229) por decisión de Álvaro (04/12/2026), con o sin osito.
+ * Delante, la letra C sobre tronco que mandó Loli por WhatsApp (03/12/2026); detrás, la del 229
+ * y las del 522 y el 529 de la hoja, que enseñan el osito (los 70 € con osito salen de ellas).
  */
 const FOTOS_EXTRA: Record<number, string[]> = {
-  229: ['loli-229-c', 'loli-229'],
-  522: ['loli-229-c', 'loli-522'],
-  529: ['loli-229-c', 'loli-529'],
+  229: ['loli-229-c', 'loli-229', 'loli-522', 'loli-529'],
 };
 
 /**
@@ -112,7 +113,11 @@ export const LETRAS = [...'ABCDEFGHIJKLMN', 'Ñ', ...'OPQRSTUVWXYZ'];
 
 function loli(d: Datos): Producto {
   const variantes: Variante[] | undefined = d.letra
-    ? LETRAS.map((l) => ({ id: `letra-${l === 'Ñ' ? 'enie' : l.toLowerCase()}`, nombre: `Letra ${l}`, precio: d.precio ?? null }))
+    ? LETRAS.flatMap((l) => {
+        const id = `letra-${l === 'Ñ' ? 'enie' : l.toLowerCase()}`;
+        const sin: Variante = { id, nombre: `Letra ${l}`, precio: d.precio ?? null };
+        return d.conOsito ? [sin, { id: `${id}-osito`, nombre: `Letra ${l} con osito`, precio: d.conOsito }] : [sin];
+      })
     : d.tamanos?.length === 3
     ? [
         { id: 'pequeno', nombre: 'Pequeño', precio: d.tamanos[0] },
@@ -251,12 +256,12 @@ const SECAS: Datos[] = [
   { n: 231, nombre: 'Maceta preservada rosa', categoria: 'secas', ocasiones: ['gracias', 'cumpleanos'], resumen: 'Flores preservadas en tonos rosas y eucalipto, en maceta de fibra.', descripcion: ['Composición de flores preservadas en tonos rosas y eucalipto en maceta de fibra.', NOTA_PRESERVADAS], tamanos: [55, 65], porConfirmar: true, forma: 'maceta', flor: 'espiga', colores: [C.rosaClaro, C.rosa, C.crema] },
   { n: 222, nombre: 'Cesto preservado', categoria: 'secas', ocasiones: ['gracias'], resumen: 'Flores secas y preservadas en tonos tierra, en maceta de fibra.', descripcion: ['Composición de flores secas y preservadas en tonos tierra en maceta de fibra.', NOTA_PRESERVADAS], tamanos: [50, 60], porConfirmar: true, forma: 'maceta', flor: 'espiga', colores: [C.melocoton, C.crema, C.naranja] },
   { n: 247, nombre: 'Maceta preservada granate', categoria: 'secas', ocasiones: ['gracias', 'navidad'], resumen: 'Flores secas y preservadas en granate y crema, con eucalipto.', descripcion: ['Composición de flores secas y preservadas en granate, crema y eucalipto en maceta de fibra.', NOTA_PRESERVADAS], precio: 65, forma: 'maceta', flor: 'espiga', colores: [C.rojo, C.crema] },
-  { n: 229, nombre: 'Inicial de flores preservadas', categoria: 'secas', ocasiones: ['nacimiento', 'cumpleanos'], resumen: 'Letra pequeña decorada con flores preservadas. Precio por letra.', descripcion: ['Letra pequeña decorada con flores preservadas. Precio por letra: elige la letra y, si quieres unos colores concretos, dínoslo en la nota.', NOTA_PRESERVADAS], detalles: ['Precio por letra'], letra: true, precio: 55, forma: 'objeto', flor: 'espiga', colores: [C.rosaClaro, C.lila, C.crema] },
+  { n: 229, nombre: 'Letra de flores preservadas', categoria: 'secas', ocasiones: ['nacimiento', 'cumpleanos'], resumen: 'Letra decorada con flores preservadas. Elige la letra y si la quieres con osito.', descripcion: ['Letra decorada con flores preservadas. Elige la letra y si la quieres sola o con un osito de peluche. Si quieres unos colores concretos, dínoslo en la nota.', NOTA_PRESERVADAS], detalles: ['Precio por letra', 'Con osito de peluche: 70 €'], letra: true, precio: 55, conOsito: 70, forma: 'objeto', flor: 'espiga', colores: [C.rosaClaro, C.lila, C.crema] },
   { n: 250, nombre: 'Centro seco campestre', categoria: 'secas', ocasiones: ['gracias'], resumen: 'Centro alargado de flores secas con algodón, espigas y eucalipto.', descripcion: ['Centro alargado de flores secas y preservadas con algodón, espigas y eucalipto.', NOTA_PRESERVADAS], precio: 90, forma: 'centro', flor: 'espiga', colores: [C.crema, C.blanco, C.verde] },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Regalos (9 de 47)                                                   */
+/* Regalos (7 de 47)                                                   */
 /* ------------------------------------------------------------------ */
 
 const REGALOS: Datos[] = [
@@ -267,8 +272,6 @@ const REGALOS: Datos[] = [
   { n: 504, nombre: 'Orquídea con osito rosa', categoria: 'regalos', ocasiones: ['gracias', 'nacimiento'], resumen: 'Orquídea en envoltorio con osito de peluche rosa.', descripcion: ['Orquídea en envoltorio con osito de peluche rosa.'], precio: 45, forma: 'maceta', flor: 'orquidea', colores: [C.rosaClaro, C.blanco] },
   { n: 523, nombre: 'Ramo Felicidades con globo', categoria: 'regalos', ocasiones: ['cumpleanos'], resumen: 'Liliums, gerberas y crisantemos con globo «Felicidades».', descripcion: ['Ramo con liliums, gerberas y crisantemos con globo «Felicidades».'], precio: 55, forma: 'ramo', flor: 'mixta', colores: [C.rosa, C.naranja, C.amarillo], hospital: false },
   { n: 502, nombre: 'Ramo de 12 rosas con osito', categoria: 'regalos', ocasiones: ['amor'], resumen: 'Rosas rojas en papel rojo con osito de peluche.', descripcion: ['Ramo de 12 rosas rojas en papel rojo con osito de peluche.'], precio: 65, forma: 'ramo', flor: 'rosa', colores: [C.rojo] },
-  { n: 522, nombre: 'Letra de flores preservadas con osito', categoria: 'regalos', ocasiones: ['nacimiento'], resumen: 'Letra decorada con flores preservadas y osito «Es una niña».', descripcion: ['Letra decorada con flores preservadas y osito «Es una niña». Elige la letra.', NOTA_PRESERVADAS], detalles: ['Precio por letra'], letra: true, precio: 70, forma: 'objeto', flor: 'peluche', colores: [C.rosaClaro, C.crema, C.azul] },
-  { n: 529, nombre: 'Letra pequeña con osito de niña', categoria: 'regalos', ocasiones: ['nacimiento'], resumen: 'Letra pequeña con flores preservadas y osito «Es una niña».', descripcion: ['Letra pequeña con flores preservadas y osito «Es una niña». Elige la letra.', NOTA_PRESERVADAS], detalles: ['Precio por letra'], letra: true, precio: 70, forma: 'objeto', flor: 'peluche', colores: [C.rosaClaro, C.rosa, C.crema] },
 ];
 
 /* ------------------------------------------------------------------ */

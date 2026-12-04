@@ -6,8 +6,8 @@ Abiertos: **30** (11 hay que cerrarlos antes de vender; 6, antes de publicar).
 
 ## Detectado automáticamente
 
-- Productos confirmados (se ven en la web pública): 89. De ejemplo (solo en las vistas de prueba): 4.
-- Productos confirmados con el precio sin confirmar (en la web pública salen sin precio y se encargan por WhatsApp): 10 de 89 → maceta-preservada-rosa, cesto-preservado, ramo-variado-de-temporada, ramo-a-tu-medida, crisantemo-en-maceta, jardinera-de-temporada, centro-de-flor-natural, centro-de-flor-artificial, corona-funeraria, centro-para-lapida.
+- Productos confirmados (se ven en la web pública): 87. De ejemplo (solo en las vistas de prueba): 4.
+- Productos confirmados con el precio sin confirmar (en la web pública salen sin precio y se encargan por WhatsApp): 10 de 87 → maceta-preservada-rosa, cesto-preservado, ramo-variado-de-temporada, ramo-a-tu-medida, crisantemo-en-maceta, jardinera-de-temporada, centro-de-flor-natural, centro-de-flor-artificial, corona-funeraria, centro-para-lapida.
 - Productos sin foto real (llevan ilustración): 7 → centro-para-lapida-rosa, corona-con-banda, arco-floral-para-ceremonia, jarron-de-cristal, caja-de-bombones, peluche, globo.
 - Logo: falta (la cabecera escribe el nombre).
 - Redes sociales enlazadas: ninguna.
